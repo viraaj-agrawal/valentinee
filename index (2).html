@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Will you be my Valentine? 💖</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  background: linear-gradient(135deg, #ffd6e0, #ffc0cb);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  text-align: center;
+}
+
+.container {
+  background: #ffeaf0;
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+h1 {
+  color: #d63384;
+}
+
+img {
+  width: 150px;
+  margin: 20px 0;
+}
+
+button {
+  border: none;
+  border-radius: 10px;
+  padding: 12px 20px;
+  margin: 10px;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+#yes {
+  background: #28a745;
+  color: white;
+  font-size: 20px;
+}
+
+#no {
+  background: #dc3545;
+  color: white;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Will you be my Valentine? 💕</h1>
+
+<img id="gif" src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif">
+
+<div>
+  <button id="yes" onclick="yesClick()">Yes</button>
+  <button id="no" onclick="handleNo()">Are you positive? 🤨</button>
+</div>
+
+</div>
+
+<script>
+let step = 0;
+
+let texts = [
+  "Are you positive? 🤨",
+  "Pookie please… 🥺",
+  "If you say no, I will be really sad… 😢",
+  "I will be very sad… 😭",
+  "Don’t do this to me… 💔",
+  "Last chance 😳"
+];
+
+let gifs = [
+  "https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif",
+  "https://media.giphy.com/media/26ufdipQqU2lhNA4g/giphy.gif",
+  "https://media.giphy.com/media/9Y5BbDSkSTiY8/giphy.gif",
+  "https://media.giphy.com/media/l3vR85PnGsBwu1PFK/giphy.gif",
+  "https://media.giphy.com/media/j5hZ3a9c9uC5a/giphy.gif",
+  "https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif"
+];
+
+function handleNo() {
+  let noBtn = document.getElementById("no");
+  let yesBtn = document.getElementById("yes");
+
+  if (step < texts.length) {
+    noBtn.innerText = texts[step];
+    document.getElementById("gif").src = gifs[step];
+
+    // YES grows
+    let size = 20 + (step * 15);
+    yesBtn.style.fontSize = size + "px";
+    yesBtn.style.padding = (10 + step * 10) + "px " + (20 + step * 20) + "px";
+
+    // Last step → start escape
+    if (step === texts.length - 1) {
+      noBtn.style.position = "absolute";
+    }
+
+    step++;
+  } else {
+    // Escape forever 😏
+    let x = Math.random() * (window.innerWidth - 100);
+    let y = Math.random() * (window.innerHeight - 50);
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+  }
+}
+
+function yesClick() {
+  document.body.innerHTML = `
+    <div style="
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      height:100vh;
+      flex-direction:column;
+      background:pink;
+      font-family:Arial;
+    ">
+      <h1 style="color:#d63384;">YAYYY ❤️🎉</h1>
+      <img src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif" width="200">
+    </div>
+  `;
+}
+</script>
+
+</body>
+</html>
